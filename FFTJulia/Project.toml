@@ -1,0 +1,7 @@
+name = "FFTJulia"
+uuid = "2a092c81-4175-40c8-9af8-1fc31035176c"
+authors = ["Tomas Gonzalez <structuredguy@gmail.com>"]
+version = "0.1.0"
+
+[deps]
+FFTW = "7a1cc6ca-52ef-59f5-83cd-3a7055c09341"

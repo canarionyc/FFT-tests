@@ -1,3 +1,4 @@
+## This file contains a simple example of using the FFT to analyze a signal in the frequency domain. The signal is a sum of two sine waves, and we will use the FFT to identify their frequencies.
 # import Pkg; Pkg.add("Plots"); Pkg.add("FFTW")
 
 using Plots
@@ -23,6 +24,7 @@ t = t0:Ts:tmax
 
 signal = sin.(2π * 60 * t) + .5 * sin.(2π * 120 * t)
 
+## The FFT (Fast Fourier Transform) is an efficient algorithm for computing the discrete Fourier transform (DFT) of a sequence. The DFT decomposes a sequence of values
 # The `fft` function calculates the (discrete) Fourier transform of its input.
 # The first half of the returned array contains the positive frequencies, while
 # the second half contains the negative ones. For visualization purposes, we
@@ -31,8 +33,9 @@ signal = sin.(2π * 60 * t) + .5 * sin.(2π * 120 * t)
 F = fftshift(fft(signal))
 freqs =  fftshift(fftfreq(length(t), fs))
 
-# Plot
+## Plot
 time_domain = plot(t, signal, title="Signal", xlims=(0, 4 / 60), xlabel="time (s)", label="")
 freq_domain = plot(freqs, abs.(F), title="Spectrum", xlims=(0, 200), xlabel="frequency (Hz)", label="")
 plot(time_domain, freq_domain, layout = 2)
-savefig("Wave.pdf")
+mkdir("../plots")
+savefig("../plots/FFTWave.pdf")
